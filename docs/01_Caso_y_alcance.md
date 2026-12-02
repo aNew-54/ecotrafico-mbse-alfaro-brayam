@@ -41,6 +41,10 @@ Frecuencia de actualización: cada 5 segundos. Alertas locales: CO₂ > 1000 ppm
 8. **SUP-08:** El consumo máximo de 1.5 W y la operación con energía solar y baterías se registran como restricciones de la solución, no como necesidades de los interesados.
 9. **SUP-09:** El mecanismo y la evidencia de sincronización tras recuperar la conectividad (cómo se confirma que los datos conservados llegaron completos) no están definidos.
 10. **SUP-10:** Varias MoE no tienen meta explícita en el caso; sus líneas base y metas deben establecerse por medición y validarse con los interesados.
+11. **SUP-11:** El caso no define un criterio mínimo de cobertura de datos para considerar válida una tendencia o comparación histórica.
+12. **SUP-12:** El caso no indica durante cuánto tiempo deben conservarse los datos históricos.
+13. **SUP-13:** El formato y contenido del reporte histórico no están definidos; se precisarán al derivar requisitos (W1) con analistas y autoridad ambiental.
+14. **SUP-14:** La política de acceso (roles y qué información o acciones corresponden a cada uno) está pendiente; complementa a SUP-05, que trata solo la información pública.
 
 ## Interesados evaluados (B1)
 Se evaluaron los nueve interesados de partida indicados en la guía. Las necesidades se registran en `data/01_interesados_necesidades_B1.csv` (NEED-01 a NEED-10).
@@ -52,7 +56,7 @@ Se evaluaron los nueve interesados de partida indicados en la guía. Las necesid
 | Analistas | NEED-03 |
 | Ciudadanos/conductores | NEED-04; vecinos y peatones expuestos en NEED-10 |
 | Personal técnico de operación y mantenimiento | NEED-05 |
-| Administradores | NEED-06 |
+| Administradores | NEED-06; NEED-11 (acceso autorizado, junto con la Gerencia) |
 | Proveedores/infraestructura de conectividad | Evaluado: presta un servicio al SoI pero no espera de él un resultado propio; se modela como entidad externa en B3 (FL-06), no como interesado con necesidad. |
 | Autoridades | NEED-09 (autoridad ambiental: MINAM; OEFA en fiscalización) |
 | Futuro servicio/equipo de analítica | NEED-08 (fase futura) |

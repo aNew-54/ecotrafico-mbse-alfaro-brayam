@@ -14,6 +14,7 @@ package EcoTrafico_CajaNegra {
     part def InfraestructuraConectividad;
     part def EntornoVialAtmosferico;
     part def ServicioAnaliticaFutura;
+    part def AutoridadAmbiental; // Actor inferido (NEED-09): MINAM; OEFA en fiscalización.
 
     // B2 – Casos de uso. Los escenarios detallados están en docs/02_Escenarios_B2.md.
     use case def UC01_ConsultarCondicionesIntegradas {
@@ -37,9 +38,12 @@ package EcoTrafico_CajaNegra {
     use case def UC03_ConsultarHistoricosTendencias {
         subject sistema : PlataformaEcoTrafico;
         actor analista : AnalistaMovilidadAmbiente;
+        actor autoridad : AutoridadAmbiental;
         objective {
-            doc /* Consultar registros históricos para analizar tendencias
-                   y comparar condiciones entre periodos y zonas. */
+            doc /* El analista compara la evolución de las variables ambientales
+                   y del flujo vehicular entre periodos de una zona o entre zonas
+                   en un periodo, distinguiendo datos medidos de vacíos, y puede
+                   obtener el reporte histórico de la consulta. */
         }
     }
 
@@ -94,5 +98,6 @@ package EcoTrafico_CajaNegra {
         part administrador : AdministradorSistema;
         part conectividad : InfraestructuraConectividad;
         part analiticaFutura : ServicioAnaliticaFutura;
+        part autoridad : AutoridadAmbiental;
     }
 }
