@@ -105,8 +105,33 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
 - **Supuestos:** SUP-05 (política pública), SUP-15 (mensajes comprensibles, sin inventar categorías), SUP-16 (tiempo real o con retraso/agregación).
 - **Criterios de aceptación:** corresponde a la zona; indica hora de actualización; distingue datos no disponibles o desactualizados; no muestra información restringida; mensajes comprensibles.
 
-## UC-05 – Gestionar continuidad y sincronización (completar)
-Actor sugerido: Personal técnico. Considerar pérdida/restablecimiento de internet, almacenamiento temporal y sincronización. Precisar el significado de “50 lecturas” como asunto por validar. Vincular FL-06, FL-07 y MOE-03.
+## UC-05 – Gestionar continuidad y sincronización
+- **Actor principal:** Personal técnico de operación y mantenimiento. Actor secundario: infraestructura de conectividad (actor sistema).
+- **Objetivo:** verificar que no se pierdan datos durante una pérdida de internet y que, al restablecerse, la información conservada se sincronice completa.
+- **Sujeto:** EcoTráfico-IoT.
+- **Precondiciones:** plataforma operativa y midiendo; técnico autorizado (NEED-11).
+- **Disparador:** el SoI pierde la conexión externa a internet.
+- **Flujo principal:**
+  1. El SoI detecta la pérdida de conectividad y registra el inicio de la interrupción.
+  2. El SoI sigue midiendo y conserva localmente al menos las últimas 50 lecturas (unidad por validar).
+  3. Las alertas locales siguen generándose sin depender de internet (UC-02).
+  4. El técnico consulta el estado de continuidad: interrupción activa, duración y lecturas conservadas.
+  5. Al restablecerse la conexión, el SoI sincroniza las lecturas conservadas y obtiene la confirmación de recepción.
+  6. El SoI registra el fin de la interrupción, su duración y el resultado de la sincronización.
+  7. El técnico verifica que la sincronización quedó completa.
+- **Alternativas:**
+  - Conexión intermitente: el SoI sincroniza por partes hasta completar lo pendiente.
+  - Interrupción breve: se sincroniza sin intervención del técnico; queda registrada.
+- **Excepciones:**
+  - Se supera la capacidad de conservación: el SoI avisa al técnico del riesgo de pérdida (regla de descarte por definir).
+  - Sincronización sin confirmación: las lecturas siguen como pendientes y se reintenta.
+  - Si además se agota la energía, el SoI deja de medir; al reanudar registra la interrupción y su duración, sin inventar datos del periodo sin medición.
+- **Postcondición:** lecturas conservadas sincronizadas con su hora real de medición; interrupción registrada con su duración y resultado.
+- **Necesidades:** NEED-05, NEED-08, NEED-11.
+- **Flujos:** FL-06 (infraestructura de conectividad ↔ SoI), FL-07 (técnico ↔ SoI).
+- **MoE:** MOE-03 (continuidad de datos). Dato derivado del caso: si las 50 lecturas son registros completos cada 5 s, la autonomía de datos sería ≈ 250 s (≈ 4 min); por validar.
+- **Supuestos:** SUP-02 (unidad de las 50 lecturas), SUP-09 (evidencia de sincronización), SUP-17 (regla de descarte al superar la capacidad), SUP-18 (tiempo máximo sin conexión no definido), SUP-19 (autonomía energética no definida).
+- **Criterios de aceptación:** no se pierden lecturas dentro de la capacidad definida; las alertas locales no dependen de internet; la sincronización se confirma; cada interrupción queda registrada con inicio, fin y resultado.
 
 ## UC-06 – Revisar calidad y estado de la información (completar)
 Actor sugerido: Administrador autorizado. Definir cómo se identifican registros incompletos, inválidos o atrasados, sin introducir una arquitectura interna. Vincular NEED-05, FL-07 y MOE-04.

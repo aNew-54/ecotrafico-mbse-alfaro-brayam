@@ -63,9 +63,12 @@ package EcoTrafico_CajaNegra {
     use case def UC05_GestionarContinuidadSincronizacion {
         subject sistema : PlataformaEcoTrafico;
         actor tecnico : PersonalOperacionMantenimiento;
+        actor conectividad : InfraestructuraConectividad;
         objective {
-            doc /* Supervisar la continuidad de los datos y verificar su
-                   sincronización después de una interrupción de conectividad. */
+            doc /* El técnico verifica que, ante una pérdida de internet, el SoI
+                   conserva al menos las últimas 50 lecturas (unidad por validar),
+                   mantiene las alertas locales y sincroniza lo conservado con
+                   confirmación al restablecerse la conexión. */
         }
     }
 

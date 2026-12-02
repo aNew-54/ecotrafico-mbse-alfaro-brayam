@@ -47,6 +47,9 @@ Frecuencia de actualización: cada 5 segundos. Alertas locales: CO₂ > 1000 ppm
 14. **SUP-14:** La política de acceso (roles y qué información o acciones corresponden a cada uno) está pendiente; complementa a SUP-05, que trata solo la información pública.
 15. **SUP-15:** No está definido cómo expresar las variables para el público en términos comprensibles (p. ej., ICA o CO₂ en lenguaje no técnico); no se inventan categorías: dependen de SUP-01 y de los umbrales del caso.
 16. **SUP-16:** No está definido si la información pública se presenta en tiempo real o con un retraso o agregación establecidos por la Gerencia.
+17. **SUP-17:** No está definida la regla a aplicar si una interrupción supera la capacidad de conservación local (qué lecturas se priorizan o descartan).
+18. **SUP-18:** El caso no define el tiempo máximo sin conexión que debe soportar el sistema; si las 50 lecturas son registros completos cada 5 s, equivaldrían a ≈ 250 s (≈ 4 min), valor derivado que debe validarse.
+19. **SUP-19:** El caso no define la autonomía energética (horas o días sin radiación solar) que debe tener el sistema; la pérdida de energía se distingue de la pérdida de conectividad.
 
 ## Interesados evaluados (B1)
 Se evaluaron los nueve interesados de partida indicados en la guía. Las necesidades se registran en `data/01_interesados_necesidades_B1.csv` (NEED-01 a NEED-10).
