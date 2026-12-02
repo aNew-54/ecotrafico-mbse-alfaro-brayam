@@ -39,3 +39,20 @@ Frecuencia de actualización: cada 5 segundos. Alertas locales: CO₂ > 1000 ppm
 6. **SUP-06:** Las reglas para considerar una medición válida o inválida no están definidas en el caso.
 7. **SUP-07:** El canal por el que el operador recibe las alertas y el mecanismo alternativo si ese canal falla no están definidos.
 8. **SUP-08:** El consumo máximo de 1.5 W y la operación con energía solar y baterías se registran como restricciones de la solución, no como necesidades de los interesados.
+9. **SUP-09:** El mecanismo y la evidencia de sincronización tras recuperar la conectividad (cómo se confirma que los datos conservados llegaron completos) no están definidos.
+10. **SUP-10:** Varias MoE no tienen meta explícita en el caso; sus líneas base y metas deben establecerse por medición y validarse con los interesados.
+
+## Interesados evaluados (B1)
+Se evaluaron los nueve interesados de partida indicados en la guía. Las necesidades se registran en `data/01_interesados_necesidades_B1.csv` (NEED-01 a NEED-10).
+
+| Interesado de partida (guía) | Resultado de la evaluación |
+|---|---|
+| Gerencia de Movilidad y Gestión Ambiental | NEED-01, NEED-07 |
+| Operadores del centro de control | NEED-02 |
+| Analistas | NEED-03 |
+| Ciudadanos/conductores | NEED-04; vecinos y peatones expuestos en NEED-10 |
+| Personal técnico de operación y mantenimiento | NEED-05 |
+| Administradores | NEED-06 |
+| Proveedores/infraestructura de conectividad | Evaluado: presta un servicio al SoI pero no espera de él un resultado propio; se modela como entidad externa en B3 (FL-06), no como interesado con necesidad. |
+| Autoridades | NEED-09 (autoridad ambiental: MINAM; OEFA en fiscalización) |
+| Futuro servicio/equipo de analítica | NEED-08 (fase futura) |
