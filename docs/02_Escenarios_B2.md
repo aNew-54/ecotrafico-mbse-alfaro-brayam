@@ -1,0 +1,78 @@
+# Escenarios B2 – EcoTráfico-IoT
+
+Los dos primeros escenarios son ejemplos completos. Los demás se dejan como guías para que el estudiante los complete y los ajuste con trazabilidad.
+
+## UC-01 – Consultar condiciones integradas de una intersección
+
+- **Actor principal:** Analista de movilidad/ambiente. Actor secundario: operador del centro de control.
+- **Objetivo:** consultar información ambiental y vehicular integrada para una intersección y periodo.
+- **Sujeto:** EcoTráfico-IoT.
+- **Precondiciones:** plataforma disponible; registros existentes para la zona/periodo; actor autorizado conforme a política pendiente.
+- **Disparador:** el analista necesita revisar condiciones de una intersección.
+- **Flujo principal:**
+  1. El actor selecciona intersección/zona y periodo.
+  2. El SoI valida los parámetros.
+  3. El SoI recupera registros disponibles de las variables observadas.
+  4. El SoI organiza la información temporal y espacialmente.
+  5. El SoI presenta valores, unidades, marcas temporales y disponibilidad.
+  6. El actor revisa los resultados.
+- **Alternativas:** si hay datos parciales, se presentan con indicación explícita de vacíos; si falta periodo, se solicita o aplica uno acordado.
+- **Excepciones:** zona fuera del ámbito; ausencia de registros; fallo temporal de consulta.
+- **Postcondición:** información disponible presentada sin alterar mediciones ni inventar datos.
+- **Necesidad:** NEED-01.
+- **Flujos:** FL-01 y FL-03 (ver catálogo).
+- **MoE:** MOE-02, MOE-04 y MOE-05, según se concreten.
+- **Criterios de aceptación:** consulta identifica zona y periodo; presenta variable/unidad/tiempo; diferencia dato ausente de dato medido.
+
+## UC-02 – Gestionar alerta por superación de umbral ambiental
+
+- **Actor principal:** Operador del centro de control.
+- **Objetivo:** recibir y consultar alerta local cuando una medición válida supera un umbral ambiental definido.
+- **Sujeto:** EcoTráfico-IoT.
+- **Precondiciones:** plataforma operativa; mediciones recibidas; umbrales configurados. Umbrales dados: CO₂ > 1000 ppm, temperatura > 38 °C o ICA > 150.
+- **Disparador:** medición válida supera uno de los umbrales.
+- **Flujo principal:**
+  1. El SoI recibe medición, unidad, tiempo y referencia espacial.
+  2. Verifica la validez según reglas que deben precisarse.
+  3. Compara con el umbral aplicable.
+  4. Genera alerta local.
+  5. Registra variable, valor, umbral, ubicación y tiempo.
+  6. Comunica la alerta al operador.
+  7. El operador consulta el detalle.
+- **Alternativas:** si no supera umbral, no se genera esta alerta; si internet está caído, la alerta local no depende de internet y los datos pendientes se conservan.
+- **Excepciones:** medición inválida; fallo del canal de comunicación al operador (mecanismo alternativo por definir).
+- **Postcondición:** alerta local generada en menos de 500 ms y evento consultable.
+- **Necesidad:** NEED-02.
+- **Flujos:** FL-01 y FL-02.
+- **MoE:** MOE-01.
+- **Criterios de aceptación:** alerta asociada a medición válida, identifica variable/valor/unidad/ubicación/hora y cumple <500 ms.
+- **Precaución:** esto no equivale a la condición crítica compuesta por congestión alta y mala calidad del aire; la definición de mala calidad del aire está pendiente.
+
+## UC-03 – Consultar históricos y tendencias (completar)
+Actor sugerido: Analista. Desarrollar selección de zona/periodo, comparación temporal, datos faltantes, resultados y excepciones. Vincular NEED-03, FL-03 y MoE pertinentes.
+
+## UC-04 – Consultar información pública (completar)
+Actor sugerido: Ciudadano/conductor. Definir qué información sería pública, nivel de agregación, oportunidad y restricciones de privacidad/seguridad. La política está pendiente; no asumir publicación irrestricta. Vincular NEED-04 y FL-05.
+
+## UC-05 – Gestionar continuidad y sincronización (completar)
+Actor sugerido: Personal técnico. Considerar pérdida/restablecimiento de internet, almacenamiento temporal y sincronización. Precisar el significado de “50 lecturas” como asunto por validar. Vincular FL-06, FL-07 y MOE-03.
+
+## UC-06 – Revisar calidad y estado de la información (completar)
+Actor sugerido: Administrador autorizado. Definir cómo se identifican registros incompletos, inválidos o atrasados, sin introducir una arquitectura interna. Vincular NEED-05, FL-07 y MOE-04.
+
+## Plantilla obligatoria para escenarios pendientes
+- ID y nombre:
+- Actor principal/secundarios:
+- Objetivo:
+- Sujeto (SoI):
+- Precondiciones:
+- Disparador:
+- Flujo principal numerado:
+- Flujos alternativos:
+- Excepciones:
+- Postcondiciones:
+- Necesidades B1 relacionadas:
+- Flujos B3 relacionados:
+- MoE B4 relacionadas:
+- Supuestos/asuntos por validar:
+- Criterios de aceptación:

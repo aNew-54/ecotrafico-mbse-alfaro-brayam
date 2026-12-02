@@ -1,0 +1,9 @@
+﻿ID,Interesado,Necesidad,Justificacion,Prioridad,Estado,Observaciones
+NEED-01,Gerencia de Movilidad y Gestión Ambiental,Disponer de información ambiental y vehicular integrada por zona y periodo.,La información disponible está fragmentada.,Alta,Derivada del caso,
+NEED-02,Operador del centro de control,Recibir avisos oportunos y contextualizados ante condiciones que requieren atención.,El caso define umbrales y alertas locales.,Alta,Derivada del caso,
+NEED-03,Analista de movilidad/ambiente,Consultar históricos consistentes para analizar tendencias y comparar periodos.,Se requiere conservar datos históricos.,Alta,Derivada del caso,
+NEED-04,Ciudadano/conductor,Acceder a información comprensible y pertinente sobre condiciones del entorno vial.,El caso contempla vistas para ciudadanos en la vía.,Media,Derivada del caso,Política de publicación pendiente.
+NEED-05,Personal técnico de operación y mantenimiento,Conocer el estado de continuidad de datos y verificar recuperación tras interrupciones.,Se requiere conservar datos localmente y sincronizar al recuperar conectividad.,Alta,Derivada del caso,
+NEED-06,Administrador del sistema,"Distinguir información válida, incompleta o no disponible para evitar interpretaciones erróneas.",Inferencia necesaria por heterogeneidad y posibles vacíos de información.,Media,Inferida,Reglas de calidad por definir.
+NEED-07,Gerencia de Movilidad y Gestión Ambiental,Comparar zonas e identificar focos que requieren atención.,La narrativa indica dificultad para reconocer focos críticos y comparar zonas.,Alta,Derivada del caso,
+NEED-08,Servicio de analítica futura / equipo responsable,"Disponer de datos históricos estructurados, consistentes y sincronizados para una futura predicción.",El caso solicita preparar la plataforma para analítica predictiva futura.,Media,Derivada del caso,Actor futuro; no implica implementar IA en primera fase.

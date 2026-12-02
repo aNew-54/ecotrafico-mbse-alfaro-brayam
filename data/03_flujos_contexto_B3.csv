@@ -1,0 +1,9 @@
+﻿ID,Origen,Destino,Contenido,Fase,Estado
+FL-01,Entorno vial y atmosférico,EcoTráfico-IoT,"Temperatura, humedad, calidad del aire/partículas, CO₂ y flujo vehicular.",Primera,Variables definidas
+FL-02,EcoTráfico-IoT,Operador,"Alerta contextualizada con variable, valor, umbral, tiempo y ubicación.",Primera,Alertas definidas; canal por precisar
+FL-03,EcoTráfico-IoT,Analista,"Información integrada e histórica, con metadatos de tiempo, ubicación y calidad.",Primera,Detalle por precisar
+FL-04,Operador,EcoTráfico-IoT,"Consultas y parámetros autorizados de zona, periodo y variables.",Primera,Completar y validar
+FL-05,EcoTráfico-IoT,Ciudadano/conductor,Información pública y alertas pertinentes sobre el entorno vial.,Primera / alcance por validar,Política de publicación pendiente
+FL-06,Infraestructura de conectividad,EcoTráfico-IoT,"Disponibilidad de conexión, transmisión y confirmaciones de sincronización.",Primera,Completar
+FL-07,Personal técnico,EcoTráfico-IoT,"Consultas de estado, diagnóstico y acciones autorizadas de mantenimiento.",Primera,Completar
+FL-08,EcoTráfico-IoT,Servicio de analítica futura,"Datos históricos estructurados, limpios y sincronizados para predicción.",Futura,Interfaz por definir

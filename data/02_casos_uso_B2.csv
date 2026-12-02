@@ -1,0 +1,8 @@
+﻿ID,Actor_principal,Caso_de_uso,Objetivo,Necesidades_relacionadas,Estado
+UC-01,Analista / Operador,Consultar condiciones integradas de una intersección,Revisar variables ambientales y flujo vehicular por zona y periodo.,NEED-01; NEED-07,Ejemplo completo
+UC-02,Operador,Gestionar alerta por superación de umbral ambiental,Recibir y consultar alerta local ante superación de umbral definido.,NEED-02,Ejemplo completo
+UC-03,Analista,Consultar históricos y tendencias,Analizar y comparar registros históricos por zona y periodo.,NEED-03; NEED-07,Completar escenario
+UC-04,Ciudadano/conductor,Consultar información pública de condiciones ambientales y de tránsito,Consultar información pertinente y comprensible disponible para el público.,NEED-04,Completar escenario; política pendiente
+UC-05,Personal técnico,Gestionar continuidad y sincronización,Verificar conservación temporal y sincronización tras recuperar conectividad.,NEED-05,Completar escenario
+UC-06,Administrador autorizado,Revisar calidad y estado de la información,"Identificar registros incompletos, inválidos o atrasados.",NEED-06,Completar escenario
+UC-07,Gerencia,Consultar indicadores agregados para gestión,Consultar indicadores para apoyar decisiones de movilidad y ambiente.,NEED-07,Opcional; justificar

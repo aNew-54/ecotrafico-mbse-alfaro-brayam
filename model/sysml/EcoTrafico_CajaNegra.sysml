@@ -1,0 +1,98 @@
+package EcoTrafico_CajaNegra {
+
+    // Sistema de Interés (SoI): se mantiene como una unidad en Caja Negra.
+    part def PlataformaEcoTrafico;
+    part ecoTrafico : PlataformaEcoTrafico;
+
+    // Actores y entidades externas relevantes para el contexto.
+    part def GerenciaMovilidadAmbiente;
+    part def OperadorCentroControl;
+    part def AnalistaMovilidadAmbiente;
+    part def CiudadanoConductor;
+    part def PersonalOperacionMantenimiento;
+    part def AdministradorSistema;
+    part def InfraestructuraConectividad;
+    part def EntornoVialAtmosferico;
+    part def ServicioAnaliticaFutura;
+
+    // B2 – Casos de uso. Los escenarios detallados están en docs/02_Escenarios_B2.md.
+    use case def UC01_ConsultarCondicionesIntegradas {
+        subject sistema : PlataformaEcoTrafico;
+        actor operador : OperadorCentroControl;
+        objective {
+            doc /* Consultar las condiciones ambientales y de flujo vehicular
+                   integradas para una intersección, zona y periodo. */
+        }
+    }
+
+    use case def UC02_GestionarAlertaUmbralAmbiental {
+        subject sistema : PlataformaEcoTrafico;
+        actor operador : OperadorCentroControl;
+        objective {
+            doc /* Recibir y consultar una alerta local cuando una medición válida
+                   supera un umbral ambiental establecido. */
+        }
+    }
+
+    use case def UC03_ConsultarHistoricosTendencias {
+        subject sistema : PlataformaEcoTrafico;
+        actor analista : AnalistaMovilidadAmbiente;
+        objective {
+            doc /* Consultar registros históricos para analizar tendencias
+                   y comparar condiciones entre periodos y zonas. */
+        }
+    }
+
+    use case def UC04_ConsultarInformacionPublica {
+        subject sistema : PlataformaEcoTrafico;
+        actor ciudadano : CiudadanoConductor;
+        objective {
+            doc /* Consultar información pública y comprensible sobre las
+                   condiciones ambientales y de tránsito. */
+        }
+    }
+
+    use case def UC05_GestionarContinuidadSincronizacion {
+        subject sistema : PlataformaEcoTrafico;
+        actor tecnico : PersonalOperacionMantenimiento;
+        objective {
+            doc /* Supervisar la continuidad de los datos y verificar su
+                   sincronización después de una interrupción de conectividad. */
+        }
+    }
+
+    use case def UC06_RevisarCalidadEstadoInformacion {
+        subject sistema : PlataformaEcoTrafico;
+        actor administrador : AdministradorSistema;
+        objective {
+            doc /* Revisar el estado y la calidad de la información disponible
+                   para identificar registros incompletos o no válidos. */
+        }
+    }
+
+    use case def UC07_ConsultarIndicadoresGestion {
+        subject sistema : PlataformaEcoTrafico;
+        actor gerencia : GerenciaMovilidadAmbiente;
+        objective {
+            doc /* Consultar indicadores agregados para apoyar decisiones
+                   de movilidad y gestión ambiental. */
+        }
+    }
+
+    // B3 – Contexto de Caja Negra. No se descompone el interior del SoI.
+    connection def FlujoContexto;
+
+    // Interacciones externas representadas mediante puertos abstractos de contexto.
+    // La dirección y el contenido se documentan de forma complementaria en CSV.
+    part contexto {
+        part entorno : EntornoVialAtmosferico;
+        part gerencia : GerenciaMovilidadAmbiente;
+        part operador : OperadorCentroControl;
+        part analista : AnalistaMovilidadAmbiente;
+        part ciudadano : CiudadanoConductor;
+        part tecnico : PersonalOperacionMantenimiento;
+        part administrador : AdministradorSistema;
+        part conectividad : InfraestructuraConectividad;
+        part analiticaFutura : ServicioAnaliticaFutura;
+    }
+}

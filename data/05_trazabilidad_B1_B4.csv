@@ -1,0 +1,9 @@
+﻿Necesidad,Caso_de_uso,Flujos_contexto,MoE,Justificacion_o_brecha
+NEED-01,UC-01,FL-01; FL-03; FL-04,MOE-02; MOE-04,Integración y oportunidad de información.
+NEED-02,UC-02,FL-01; FL-02,MOE-01,Alerta local en menos de 500 ms.
+NEED-03,UC-03,FL-03; FL-04,MOE-04; MOE-06,Históricos y tendencias.
+NEED-04,UC-04,FL-05,MOE-05,Sujeto a política de publicación.
+NEED-05,UC-05,FL-06; FL-07,MOE-03,Definir unidad de 50 lecturas.
+NEED-06,UC-06,FL-07; FL-03,MOE-04,Reglas de calidad pendientes.
+NEED-07,UC-01; UC-03; UC-07,FL-03; FL-04,MOE-04; MOE-05,Comparación de zonas e indicadores.
+NEED-08,UC-05; UC-06,FL-08; FL-07,MOE-06,Preparación futura; no implica IA en primera fase.

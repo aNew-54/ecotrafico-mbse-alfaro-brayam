@@ -1,0 +1,7 @@
+﻿ID,MoE,Definicion_operacional,Unidad,Fuente,Periodo,Criterio_meta,Estado
+MOE-01,Oportunidad de alerta local,Tiempo entre detección de condición y emisión de alerta local.,ms,Marcas de tiempo del evento y alerta,Por evento,< 500 ms,Definida en el caso
+MOE-02,Actualización oportuna,Intervalo entre registros consecutivos de las variables observadas.,s,Marcas temporales de registros,Cada intervalo,5 s,Definida en el caso
+MOE-03,Continuidad de datos,Cantidad de lecturas/registros conservados durante interrupción y sincronizados tras restablecer conectividad.,lecturas/registros,Registros locales y confirmaciones de sincronización,Por interrupción,Al menos 50; unidad exacta por validar,Parcialmente definida
+MOE-04,Cobertura de información válida,Registros válidos recibidos respecto del total esperado para zona y periodo.,%,Registros recibidos y calendario esperado,Por zona/día o periodo acordado,Línea base y meta por medir,Inferida; validar
+MOE-05,Utilidad para la gestión,"Valoración de usuarios sobre pertinencia, comprensión y oportunidad de información.",Escala de evaluación,Encuesta/entrevista a usuarios,Por evaluación,Instrumento y umbral por validar,Inferida; validar
+MOE-06,Preparación para analítica futura,"Completitud, consistencia temporal y disponibilidad de históricos para un servicio predictivo.",Indicadores de calidad,Históricos y metadatos,Por periodo de evaluación,Criterios técnicos por definir,Futura
