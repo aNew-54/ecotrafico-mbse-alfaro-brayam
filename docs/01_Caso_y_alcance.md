@@ -17,18 +17,25 @@ Por ello, la Gerencia solicita a un equipo de Ingeniería de Sistemas una Plataf
 Frecuencia de actualización: cada 5 segundos. Alertas locales: CO₂ > 1000 ppm, temperatura > 38 °C o ICA > 150; emisión local en menos de 500 ms. Flujo > 25 vehículos/minuto se considera congestión alta.
 
 ## Ficha del Sistema de Interés
-- Nombre: Plataforma IoT Evolutiva para Monitoreo Ambiental y Flujo Vehicular Urbano (EcoTráfico-IoT).
-- Propósito: integrar y presentar información ambiental y vehicular contextualizada, identificar condiciones que requieren atención, emitir alertas y conservar información histórica para apoyar la supervisión y gestión urbana.
+- Nombre del SoI: Plataforma IoT Evolutiva para Monitoreo Ambiental y Flujo Vehicular Urbano (EcoTráfico-IoT).
+- Propósito: Proporcionar información integrada y oportuna de temperatura, humedad relativa, calidad del aire, concentración de CO₂ y flujo vehicular en intersecciones críticas de Lima Metropolitana, con alertas ante condiciones que superen los umbrales definidos y conservación de históricos, para apoyar la gestión de la movilidad y del ambiente urbano.
+- Beneficiarios principales: Gerencia de Movilidad y Gestión Ambiental; operadores del centro de control; analistas de movilidad/ambiente; ciudadanos y conductores que transitan o realizan actividades cerca de las vías.
 - Frontera: el SoI es la plataforma completa considerada como una unidad. Entorno, actores, infraestructura de conectividad y futuro servicio analítico se representan como externos cuando corresponda.
-- Primera fase: observación de cinco variables, integración temporal/espacial, alertas por umbrales definidos, consulta de información e históricos, conservación temporal ante pérdida de internet.
-- Fase futura: predicción de picos de contaminación con 30 minutos de anticipación y recomendaciones preventivas. No forma parte de la funcionalidad comprometida de primera fase.
-- Exclusiones actuales: diseño interno de sensores, ESP32, gateway, broker MQTT, base de datos, backend, interfaz concreta y entrenamiento de IA.
+- Incluye en primera fase: monitoreo de las cinco variables (temperatura, humedad relativa, calidad del aire, CO₂ y flujo vehicular), validación local, alertas, conservación/sincronización ante pérdida de conectividad y consulta de información.
+- Se reserva para fase futura: predicción de picos de contaminación con horizonte de 30 minutos y recomendaciones preventivas de desvío.
+- Exclusiones:
+  1. Control de semáforos o actuación directa sobre el tránsito.
+  2. Sanción o fiscalización ambiental, que corresponde a la autoridad competente.
+  3. Predicción con IA en esta fase.
+  4. Selección de las intersecciones y zonas del piloto, pendiente porque el caso no las define.
+  5. Decisiones de arquitectura interna (sensores, microcontroladores, comunicaciones, base de datos, dashboard), que corresponden a la Caja Blanca.
 
-## Asuntos por validar
-- Delimitación geográfica y selección de intersecciones piloto.
-- Definición operacional de “mala calidad del aire” para condición crítica conjunta.
-- Unidad exacta de “50 lecturas” conservadas: por variable, nodo o registro multivariable.
-- Política de acceso y publicación de datos para ciudadanía.
-- Reglas de validación de mediciones y tratamiento de datos inválidos.
-- Mecanismo y evidencia de sincronización tras recuperar conectividad.
-- Metas de MoE sin valor explícito en el caso.
+## Supuestos y asuntos por validar
+1. **SUP-01:** El caso no define qué umbral o criterio determina "mala calidad del aire"; por ello la condición crítica (congestión alta > 25 veh/min + mala calidad del aire) queda pendiente de definición.
+2. **SUP-02:** "Al menos 50 lecturas" durante la pérdida de internet: falta precisar si son lecturas por variable, por punto de monitoreo o registros completos.
+3. **SUP-03:** Calidad del aire se representa mediante ICA y/o material particulado; la representación definitiva está pendiente.
+4. **SUP-04:** El alcance territorial del piloto no está cerrado; se requieren datos de aforo vehicular, mediciones ambientales previas y priorización de la Gerencia para seleccionar intersecciones.
+5. **SUP-05:** La política de información pública (qué datos y alertas ven ciudadanos/conductores y cuáles requieren autorización) está pendiente.
+6. **SUP-06:** Las reglas para considerar una medición válida o inválida no están definidas en el caso.
+7. **SUP-07:** El canal por el que el operador recibe las alertas y el mecanismo alternativo si ese canal falla no están definidos.
+8. **SUP-08:** El consumo máximo de 1.5 W y la operación con energía solar y baterías se registran como restricciones de la solución, no como necesidades de los interesados.
