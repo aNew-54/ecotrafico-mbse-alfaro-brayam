@@ -15,6 +15,7 @@ package EcoTrafico_CajaNegra {
     part def EntornoVialAtmosferico;
     part def ServicioAnaliticaFutura;
     part def AutoridadAmbiental; // Actor inferido (NEED-09): MINAM; OEFA en fiscalización.
+    part def VecinoPeaton; // Actor derivado del caso (NEED-10).
 
     // B2 – Casos de uso. Los escenarios detallados están en docs/02_Escenarios_B2.md.
     use case def UC01_ConsultarCondicionesIntegradas {
@@ -50,9 +51,12 @@ package EcoTrafico_CajaNegra {
     use case def UC04_ConsultarInformacionPublica {
         subject sistema : PlataformaEcoTrafico;
         actor ciudadano : CiudadanoConductor;
+        actor vecino : VecinoPeaton;
         objective {
-            doc /* Consultar información pública y comprensible sobre las
-                   condiciones ambientales y de tránsito. */
+            doc /* El ciudadano o vecino conoce, en términos comprensibles, las
+                   condiciones ambientales y de tránsito actuales de una zona y
+                   las alertas vigentes, con la hora de actualización y solo con
+                   la información que la política declare pública. */
         }
     }
 
@@ -94,6 +98,7 @@ package EcoTrafico_CajaNegra {
         part operador : OperadorCentroControl;
         part analista : AnalistaMovilidadAmbiente;
         part ciudadano : CiudadanoConductor;
+        part vecino : VecinoPeaton;
         part tecnico : PersonalOperacionMantenimiento;
         part administrador : AdministradorSistema;
         part conectividad : InfraestructuraConectividad;

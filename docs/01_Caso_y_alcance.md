@@ -45,6 +45,8 @@ Frecuencia de actualización: cada 5 segundos. Alertas locales: CO₂ > 1000 ppm
 12. **SUP-12:** El caso no indica durante cuánto tiempo deben conservarse los datos históricos.
 13. **SUP-13:** El formato y contenido del reporte histórico no están definidos; se precisarán al derivar requisitos (W1) con analistas y autoridad ambiental.
 14. **SUP-14:** La política de acceso (roles y qué información o acciones corresponden a cada uno) está pendiente; complementa a SUP-05, que trata solo la información pública.
+15. **SUP-15:** No está definido cómo expresar las variables para el público en términos comprensibles (p. ej., ICA o CO₂ en lenguaje no técnico); no se inventan categorías: dependen de SUP-01 y de los umbrales del caso.
+16. **SUP-16:** No está definido si la información pública se presenta en tiempo real o con un retraso o agregación establecidos por la Gerencia.
 
 ## Interesados evaluados (B1)
 Se evaluaron los nueve interesados de partida indicados en la guía. Las necesidades se registran en `data/01_interesados_necesidades_B1.csv` (NEED-01 a NEED-10).

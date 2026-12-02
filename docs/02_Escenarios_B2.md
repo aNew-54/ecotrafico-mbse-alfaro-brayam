@@ -49,44 +49,61 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
 - **Precaución:** esto no equivale a la condición crítica compuesta por congestión alta y mala calidad del aire; la definición de mala calidad del aire está pendiente.
 
 ## UC-03 – Consultar históricos y tendencias
+- **Actor principal:** Analista de movilidad/ambiente. Actor secundario: autoridad ambiental (MINAM; OEFA en fiscalización), inferido.
+- **Objetivo:** comparar la evolución de las variables de una zona entre periodos, o de varias zonas en un periodo, para reconocer tendencias y focos.
+- **Sujeto:** EcoTráfico-IoT.
+- **Precondiciones:** plataforma disponible; históricos conservados para la zona/periodo; actor autorizado conforme a política pendiente (la autoridad ve solo lo autorizado).
+- **Disparador:** el analista necesita conocer cómo evolucionaron las condiciones de una o varias zonas.
+- **Flujo principal:**
+  1. El actor indica zona(s), periodo(s) y variables.
+  2. El SoI valida los parámetros.
+  3. El SoI recupera los registros históricos disponibles.
+  4. El SoI organiza series comparables (variable, unidad, tiempo).
+  5. El SoI presenta la evolución y la comparación, con la cobertura de cada serie.
+  6. El actor revisa y, si lo requiere, obtiene el reporte histórico de la consulta.
+- **Alternativas:**
+  - Periodos de distinta duración: se advierte, sin ajustar datos.
+  - Vacíos de información: se señalan, sin completar valores.
+  - Registros sincronizados tras pérdida de conectividad: se muestran en su hora real, marcados como sincronizados.
+- **Excepciones:**
+  - Zona fuera del ámbito.
+  - Sin registros para el periodo.
+  - Cobertura insuficiente: la tendencia no se presenta como concluyente.
+  - Fallo temporal de consulta.
+- **Postcondición:** comparación presentada con su cobertura, sin alterar registros ni inventar datos.
+- **Necesidades:** NEED-03, NEED-07, NEED-09, NEED-11.
+- **Flujos:** FL-03 y FL-04 (ampliar FL-04 al analista y crear SoI → autoridad ambiental en el Paso 4).
+- **MoE:** MOE-04 y MOE-05. Brecha: no hay MoE de tiempo de respuesta (el caso no lo define).
+- **Supuestos:** SUP-11 (cobertura mínima), SUP-12 (tiempo de conservación), SUP-13 (formato del reporte), SUP-14 (política de acceso).
+- **Criterios de aceptación:** identifica zona(s), periodo(s) y variables; presenta unidad y tiempo; distingue vacíos de datos medidos; indica cobertura; el reporte corresponde a la consulta.
 
-- **ID y nombre:** UC-03 – Consultar históricos y tendencias.
-- **Propósito:** Permitir que el analista compare la evolución de las variables ambientales y del flujo vehicular de una misma zona en distintos periodos, o de varias zonas en un mismo periodo, para reconocer tendencias y focos que requieren atención.
-- **Actor principal:** Analista de movilidad/ambiente.
-- **Actor secundario:** Autoridad ambiental (MINAM; OEFA en fiscalización), cuando consulta registros históricos para evaluación. Actor inferido (NEED-09), pendiente de validación.
-- **Sujeto (SoI):** Plataforma IoT Evolutiva para Monitoreo Ambiental y Flujo Vehicular Urbano (EcoTráfico-IoT).
-- **Precondiciones:** La plataforma está disponible; existen registros históricos conservados para las zonas y periodos consultados; el actor cuenta con autorización de acceso según la política que deberá definirse (NEED-11, SUP-14). La autoridad ambiental solo accede a la información que esa política autorice.
-- **Disparador:** El analista necesita conocer cómo han evolucionado las condiciones de una o varias zonas, por ejemplo para preparar un informe a la Gerencia o identificar focos críticos.
-
-**Flujo principal:**
-1. El actor solicita una consulta histórica e indica la(s) zona(s), el periodo o los periodos a comparar y las variables de interés.
-2. El SoI verifica que los parámetros sean válidos y que las zonas pertenezcan al ámbito configurado.
-3. El SoI recupera los registros históricos disponibles para las variables, zonas y periodos solicitados.
-4. El SoI organiza los registros en series temporales comparables (misma variable, unidad y referencia temporal) por zona y periodo.
-5. El SoI presenta la evolución de cada variable y la comparación solicitada (entre periodos de una zona o entre zonas en un periodo), indicando la cobertura de datos de cada serie.
-6. El actor revisa la comparación y, si lo requiere, obtiene el reporte histórico de la consulta (formato por definir, SUP-13).
-
-**Flujos alternativos:**
-- **A1.** Si el actor compara periodos de distinta duración, el SoI lo advierte y presenta la comparación indicando la diferencia, sin ajustar los datos.
-- **A2.** Si existen intervalos sin información, el SoI presenta los datos disponibles y señala los vacíos, sin completar valores de manera ficticia (coherente con UC-01, A2).
-- **A3.** Si el periodo incluye registros sincronizados después de una pérdida de conectividad (UC-05), el SoI los presenta en su instante real de medición e indica que fueron sincronizados posteriormente.
-
-**Excepciones:**
-- **E1.** Si la zona solicitada no pertenece al ámbito configurado, el SoI informa que no hay datos consultables para esa ubicación.
-- **E2.** Si no existen registros para el periodo solicitado, el SoI comunica que no hay información histórica disponible.
-- **E3.** Si la cobertura de datos de una serie es insuficiente para comparar, el SoI lo informa y no presenta la tendencia como concluyente (el criterio mínimo de cobertura está por validar, SUP-11).
-- **E4.** Si ocurre un fallo temporal de consulta, el SoI informa que no pudo completar la operación.
-
-- **Postcondiciones:** La comparación queda presentada con su cobertura de datos. Los registros originales no se modifican ni se infieren datos faltantes.
-- **Necesidades B1 relacionadas:** NEED-03 (históricos y tendencias), NEED-07 (comparar zonas e identificar focos), NEED-09 (registros trazables para la autoridad ambiental), NEED-11 (acceso autorizado).
-- **Flujos B3 relacionados:** FL-03 (SoI → Analista: información histórica con metadatos de tiempo, ubicación y calidad); FL-04 (consultas y parámetros hacia el SoI; hoy tiene como origen solo al Operador, por lo que en el Paso 4 se ampliará al Analista); flujo SoI → Autoridad ambiental, por crear en el Paso 4.
-- **MoE B4 relacionadas:** MOE-04 (cobertura de información válida), MOE-05 (utilidad para la gestión). No hay MoE de tiempo de respuesta de la consulta: el caso no lo define (brecha registrada).
-- **Supuestos/asuntos por validar:** SUP-11 (criterio mínimo de cobertura para considerar válida una tendencia); SUP-12 (horizonte de conservación de históricos, el caso no lo indica); SUP-13 (formato y contenido del reporte histórico); SUP-14 (política de acceso: roles y qué información ve cada uno).
-- **Justificación del reporte (paso 6):** la Sesión 4 (MagicGrid) propone "Obtener reporte histórico" como caso de uso típico, y NEED-03/NEED-09 requieren analizar y evaluar registros históricos fuera de la plataforma.
-- **Criterios de aceptación:** La consulta identifica zona(s), periodo(s) y variables; las series se presentan con unidad y referencia temporal; los vacíos se distinguen de los valores medidos; las comparaciones indican la cobertura de cada serie; el reporte, si se solicita, corresponde exactamente a la consulta presentada.
-
-## UC-04 – Consultar información pública (completar)
-Actor sugerido: Ciudadano/conductor. Definir qué información sería pública, nivel de agregación, oportunidad y restricciones de privacidad/seguridad. La política está pendiente; no asumir publicación irrestricta. Vincular NEED-04 y FL-05.
+## UC-04 – Consultar información pública de condiciones ambientales y de tránsito
+- **Actor principal:** Ciudadano/conductor. Actor secundario: vecinos y peatones expuestos.
+- **Objetivo:** conocer, en términos comprensibles, las condiciones actuales y alertas vigentes de una zona para decidir cómo transitarla o reducir su exposición.
+- **Sujeto:** EcoTráfico-IoT.
+- **Precondiciones:** plataforma operativa; la zona tiene información publicable según la política pendiente. No requiere autorización, pero solo muestra lo declarado público.
+- **Disparador:** el actor quiere saber cómo están las condiciones de una zona.
+- **Flujo principal:**
+  1. El actor solicita la información de una zona.
+  2. El SoI verifica que la zona tenga información publicable.
+  3. El SoI obtiene las condiciones más recientes y las alertas vigentes.
+  4. El SoI las expresa en términos comprensibles, sin valores técnicos ni información restringida.
+  5. El SoI presenta condiciones, nivel de flujo y alertas, con la hora de actualización.
+  6. El actor revisa la información.
+- **Alternativas:**
+  - Alerta vigente: se destaca, si la política permite difundirla.
+  - Dato no reciente: se muestra la hora del último dato y se advierte.
+  - Variables sin dato válido: se indican como no disponibles.
+- **Excepciones:**
+  - Zona fuera del ámbito.
+  - Zona sin información pública.
+  - Fallo temporal: no se presentan datos anteriores como actuales.
+- **Postcondición:** información comprensible entregada con su hora, sin exponer datos restringidos.
+- **Necesidades:** NEED-04, NEED-10, NEED-11.
+- **Flujos:** FL-05 (ampliar a vecinos/peatones y crear la consulta Ciudadano → SoI en el Paso 4).
+- **MoE:** MOE-02 y MOE-05. Brecha: no hay MoE de comprensión del público.
+- **Supuestos:** SUP-05 (política pública), SUP-15 (mensajes comprensibles, sin inventar categorías), SUP-16 (tiempo real o con retraso/agregación).
+- **Criterios de aceptación:** corresponde a la zona; indica hora de actualización; distingue datos no disponibles o desactualizados; no muestra información restringida; mensajes comprensibles.
 
 ## UC-05 – Gestionar continuidad y sincronización (completar)
 Actor sugerido: Personal técnico. Considerar pérdida/restablecimiento de internet, almacenamiento temporal y sincronización. Precisar el significado de “50 lecturas” como asunto por validar. Vincular FL-06, FL-07 y MOE-03.
