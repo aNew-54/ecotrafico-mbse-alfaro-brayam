@@ -34,7 +34,7 @@ Archivos del repo: `docs/01_Caso_y_alcance.md`, `docs/02_Escenarios_B2.md`, `mod
 | 3. UC-04 + UC-03 compacto | Hecho | 9c60117 |
 | 3. UC-05 | Hecho | b3dc6b6 |
 | 3. UC-06 | Hecho | 6c6205f |
-| 4. B3 contexto y flujos | **Pendiente** | |
+| 4. B3 contexto y flujos | Hecho | dd84f65 |
 | 5. B4 MoE | **Pendiente** | |
 | 6. Trazabilidad | **Pendiente** | |
 | Validación Syside + evidencias | **Pendiente** | |
