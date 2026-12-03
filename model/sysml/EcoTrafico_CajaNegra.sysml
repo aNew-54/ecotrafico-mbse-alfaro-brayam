@@ -134,6 +134,27 @@ package EcoTrafico_CajaNegra {
         connection fl11_informacionGerencia : FlujoContexto connect soi to gerencia;
     }
 
+    // Vista de casos de uso B2 (exportar a evidence/diagrams/)
+    view VistaCasosUsoB2 {
+        expose PlataformaEcoTrafico;
+        expose GerenciaMovilidadAmbiente;
+        expose OperadorCentroControl;
+        expose AnalistaMovilidadAmbiente;
+        expose CiudadanoConductor;
+        expose PersonalOperacionMantenimiento;
+        expose AdministradorSistema;
+        expose InfraestructuraConectividad;
+        expose AutoridadAmbiental;
+        expose VecinoPeaton;
+        expose UC01_ConsultarCondicionesIntegradas;
+        expose UC02_GestionarAlertaUmbralAmbiental;
+        expose UC03_ConsultarHistoricosTendencias;
+        expose UC04_ConsultarInformacionPublica;
+        expose UC05_GestionarContinuidadSincronizacion;
+        expose UC06_RevisarCalidadEstadoInformacion;
+        expose UC07_ConsultarIndicadoresGestion;
+    }
+
     // Vista del contexto B3 (exportar a evidence/diagrams/)
     view VistaContextoB3 {
         expose contexto::*;
