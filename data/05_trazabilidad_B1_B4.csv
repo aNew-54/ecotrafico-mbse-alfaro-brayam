@@ -1,9 +1,12 @@
 ﻿Necesidad,Caso_de_uso,Flujos_contexto,MoE,Justificacion_o_brecha
-NEED-01,UC-01,FL-01; FL-03; FL-04,MOE-02; MOE-04,Integración y oportunidad de información.
-NEED-02,UC-02,FL-01; FL-02,MOE-01,Alerta local en menos de 500 ms.
-NEED-03,UC-03,FL-03; FL-04,MOE-04; MOE-06,Históricos y tendencias.
-NEED-04,UC-04,FL-05,MOE-05,Sujeto a política de publicación.
-NEED-05,UC-05,FL-06; FL-07,MOE-03,Definir unidad de 50 lecturas.
-NEED-06,UC-06,FL-07; FL-03,MOE-04,Reglas de calidad pendientes.
-NEED-07,UC-01; UC-03; UC-07,FL-03; FL-04,MOE-04; MOE-05,Comparación de zonas e indicadores.
-NEED-08,UC-05; UC-06,FL-08; FL-07,MOE-06,Preparación futura; no implica IA en primera fase.
+NEED-01,UC-01; UC-07,FL-01; FL-03; FL-04; FL-11,MOE-02; MOE-04; MOE-07,Integración y oportunidad de información; metas de MOE-04 y MOE-07 por validar (SUP-10).
+NEED-02,UC-02,FL-01; FL-02,MOE-01,Alerta local en < 500 ms. Brecha: condición crítica compuesta sin umbral de mala calidad del aire (SUP-01) y canal por precisar (SUP-07).
+NEED-03,UC-03,FL-03; FL-04,MOE-04; MOE-06; MOE-07; MOE-09,"Históricos y tendencias; cobertura mínima (SUP-11), conservación (SUP-12) y formato de reporte (SUP-13) por definir."
+NEED-04,UC-04,FL-05; FL-10,MOE-02; MOE-05; MOE-08,"Sujeto a política de publicación (SUP-05), mensajes comprensibles (SUP-15) y retraso o tiempo real (SUP-16)."
+NEED-05,UC-05; UC-06,FL-06; FL-07,MOE-03; MOE-04,"Unidad de 50 lecturas (SUP-02), descarte (SUP-17), tiempo máx. sin conexión (SUP-18) y evidencia de sincronización (SUP-09) por validar."
+NEED-06,UC-06,FL-07; FL-03,MOE-02; MOE-04; MOE-09,"Reglas de calidad y rangos plausibles (SUP-06), tolerancia de atraso (SUP-20) y marca observado (SUP-21) pendientes."
+NEED-07,UC-01; UC-03; UC-07,FL-03; FL-04; FL-11,MOE-04; MOE-05; MOE-07,Comparación de zonas e indicadores. Brecha: UC-07 sin escenario detallado en Markdown y foco crítico depende de SUP-01 y zonas del piloto (SUP-04).
+NEED-08,UC-05; UC-06,FL-08; FL-07,MOE-06,Fase futura: no implica IA en primera fase. Brecha: sin caso de uso propio en primera fase; interfaz FL-08 y criterios de MOE-06 por definir.
+NEED-09,UC-03,FL-09; FL-03,MOE-04; MOE-09,Inferida (Sesión 4 SN-04); fiscalización excluida del alcance. Brecha: acceso autorizado (SUP-14) y formato de reporte (SUP-13) pendientes.
+NEED-10,UC-04,FL-05; FL-10,MOE-02; MOE-08,Derivada del caso (3.1); comparte flujo público con NEED-04. Depende de política pública (SUP-05) y mensajes comprensibles (SUP-15).
+NEED-11,UC-03; UC-04; UC-05; UC-06,FL-04; FL-05; FL-07; FL-09,Brecha: sin MoE propia en Caja Negra,Necesidad transversal inferida; política de acceso y roles pendiente (SUP-14). Brecha: sin MoE dedicada en Caja Negra (se especificará en W1).
