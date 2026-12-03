@@ -34,7 +34,9 @@ Archivos del repo: `docs/01_Caso_y_alcance.md`, `docs/02_Escenarios_B2.md`, `mod
 | 3. UC-04 + UC-03 compacto | Hecho | 9c60117 |
 | 3. UC-05 | Hecho | b3dc6b6 |
 | 3. UC-06 | Hecho | 6c6205f |
-| 4. B3 contexto y flujos | Hecho | dd84f65 |
+| Energía LAB02 (subsistema solar) en mbse | Hecho | 25c3f07 (pendiente subirlo a origin, ver sección 8) |
+| .gitignore (.DS_Store) | Hecho | 05438f4 |
+| 4. B3 contexto y flujos (11 flujos FL-01..FL-11, 15 conexiones, SoI en contexto, VistaContextoB3, FlujoContexto con 2 end) | Hecho | dd84f65 |
 | 5. B4 MoE | **Pendiente** | |
 | 6. Trazabilidad | **Pendiente** | |
 | Validación Syside + evidencias | **Pendiente** | |
@@ -71,3 +73,24 @@ Resuelto: `connection def FlujoContexto` ahora tiene dos `end`.
 6. No incluir en commits: `.DS_Store`, `model/ecotrafico_arquitectura.sysml` (cambio propio del LAB02), `cloud/`, `firmware/`, `docs/.gitkeep`.
 7. Mantener coherencia de IDs (NEED, UC, FL, MOE, SUP) entre CSV, Markdown y `.sysml`; nombres del catálogo = nombres del `.sysml`.
 8. CSV: UTF-8 con BOM y separador coma; editarlos con un parser CSV.
+
+## 8. Pendientes inmediatos
+1. **Paso 5 (B4 MoE)** — propuesta de Claude, **todavía NO aprobada por Brayam** (preguntarle antes de aplicar):
+   - Mantener MOE-01 a MOE-06 del starter.
+   - **MOE-07 Tiempo de respuesta de consulta** (UC-01/UC-03): tiempo entre la solicitud y la presentación del resultado; unidad s; fuente: marcas de tiempo; periodo: por consulta; meta: por validar (medir línea base primero; el caso no la define).
+   - **MOE-08 Comprensión de la información pública** (UC-04; NEED-04, NEED-10): % de usuarios que interpretan correctamente la condición mostrada; fuente: prueba breve con ciudadanos; meta: por validar.
+   - **MOE-09 Trazabilidad de registros** (UC-06; NEED-09): % de registros con hora, ubicación, unidad y estado de calidad; fuente: registros y metadatos; meta: por validar.
+   - En MOE-03 anotar como referencia el dato derivado ≈ 250 s (≈ 4 min) si las 50 lecturas son registros completos (SUP-18), por validar.
+   - Actualizar `data/04_medidas_efectividad_B4.csv` y las líneas **MoE:** de los escenarios si cambian.
+2. **Paso 6 (trazabilidad):** completar `data/05_trazabilidad_B1_B4.csv` con NEED-01..NEED-11 → UC → FL-01..FL-11 → MOE, y una columna de brechas (p. ej., NEED-11 sin MoE propia; FL-08 futuro).
+3. **Validación y evidencias:** captura del panel Problems de VS Code en 0 errores → `evidence/screenshots/`; exportar desde Syside (licencia ya activada en VS Code) `VistaContextoB3` y una vista de casos de uso → `evidence/diagrams/`. La CLI `syside check` no toma la licencia de VS Code (pide SYSIDE_LICENSE_KEY).
+4. **Subir la energía del LAB02 al repo privado `origin`** (solo ese commit, sin la historia del LAB03). En zsh hay que usar `${C}` porque `$C:r…` se interpreta como modificador:
+```
+git fetch origin
+export GIT_INDEX_FILE=$(mktemp -u)
+git read-tree origin/main
+git update-index --add model/ecotrafico_arquitectura.sysml docs/.gitkeep cloud/.gitkeep firmware/.gitkeep
+C=$(git commit-tree $(git write-tree) -p origin/main -m "feat(sysmlv2): agrega subsistema de energía solar a la arquitectura de EcoTrafico-IoT")
+unset GIT_INDEX_FILE
+git push origin ${C}:refs/heads/main
+```
