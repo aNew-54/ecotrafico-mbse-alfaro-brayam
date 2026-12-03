@@ -73,7 +73,7 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
 - **Postcondición:** comparación presentada con su cobertura, sin alterar registros ni inventar datos.
 - **Necesidades:** NEED-03, NEED-07, NEED-09, NEED-11.
 - **Flujos:** FL-03, FL-04 y FL-09.
-- **MoE:** MOE-04 y MOE-05. Brecha: no hay MoE de tiempo de respuesta (el caso no lo define).
+- **MoE:** MOE-04, MOE-05, MOE-06, MOE-07 (tiempo de respuesta de consulta; meta por validar) y MOE-09 (trazabilidad de registros).
 - **Supuestos:** SUP-11 (cobertura mínima), SUP-12 (tiempo de conservación), SUP-13 (formato del reporte), SUP-14 (política de acceso).
 - **Criterios de aceptación:** identifica zona(s), periodo(s) y variables; presenta unidad y tiempo; distingue vacíos de datos medidos; indica cobertura; el reporte corresponde a la consulta.
 
@@ -101,7 +101,7 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
 - **Postcondición:** información comprensible entregada con su hora, sin exponer datos restringidos.
 - **Necesidades:** NEED-04, NEED-10, NEED-11.
 - **Flujos:** FL-05 y FL-10.
-- **MoE:** MOE-02 y MOE-05. Brecha: no hay MoE de comprensión del público.
+- **MoE:** MOE-02, MOE-05 y MOE-08 (comprensión de la información pública; meta por validar).
 - **Supuestos:** SUP-05 (política pública), SUP-15 (mensajes comprensibles, sin inventar categorías), SUP-16 (tiempo real o con retraso/agregación).
 - **Criterios de aceptación:** corresponde a la zona; indica hora de actualización; distingue datos no disponibles o desactualizados; no muestra información restringida; mensajes comprensibles.
 
@@ -161,7 +161,7 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
 - **Postcondición:** estado de calidad conocido y marcas registradas con su justificación; mediciones originales intactas.
 - **Necesidades:** NEED-05, NEED-06, NEED-11.
 - **Flujos:** FL-07 (técnico/administrador ↔ SoI: estado, diagnóstico y acciones autorizadas).
-- **MoE:** MOE-04 (cobertura de información válida), calculada con esta clasificación; MOE-02 (actualización oportuna) para los atrasados.
+- **MoE:** MOE-04 (cobertura de información válida), calculada con esta clasificación; MOE-02 (actualización oportuna) para los atrasados; MOE-09 (trazabilidad de registros).
 - **Supuestos:** SUP-06 (rangos plausibles por variable), SUP-20 (tolerancia para considerar un registro atrasado), SUP-21 (la marca "observado" es una propuesta del estudiante; validar con la Gerencia).
 - **Criterios de aceptación:** cada registro queda clasificado con un criterio observable; el resumen distingue las cinco categorías; las marcas guardan autor, fecha y justificación; ninguna medición original se altera.
 
