@@ -48,6 +48,9 @@ package EcoTrafico_IoT_Arquitectura {
     port def PuertoAlertaLocal { out item alerta : ComandoAlerta; }
     port def PuertoDatosHistoricosIA { out item dataset : TramaTelemetriaJSON; }
     port def PuertoPrediccionIA { out item prediccion : PrediccionRiesgoIA; }
+    // [Reto Energia] Puerto de alimentacion DC: contrato de interfaz por el que
+    // el subsistema de energia entrega voltaje continuo a otros subsistemas
+    port def PuertoAlimentacionDC { out attribute voltajeDC : Real; }
 
     // =========================================================================
     // 3. SENSORES CON ESPECIALIZACION (:>) Y REDEFINICION (:>>)
@@ -114,6 +117,9 @@ package EcoTrafico_IoT_Arquitectura {
         port outTelemetria : PuertoRedJSON;
         port outAlertaLocal : PuertoAlertaLocal;
         port outDisplayLocal : PuertoRedJSON;
+        // [Reto Energia] Puerto conjugado (~): el ESP32 recibe aqui la energia DC
+        // que le entrega el subsistema de energia solar
+        port inAlimentacion : ~PuertoAlimentacionDC;
     }
 
     // Subsistema 3: Comunicacion (Borde - Nube)
@@ -158,6 +164,15 @@ package EcoTrafico_IoT_Arquitectura {
         port outPrediccionAlerta : PuertoPrediccionIA;
     }
 
+    // [Reto Energia] Subsistema de Energia Solar: alimenta el nodo de borde de forma
+    // autonoma con una bateria de 5000 mAh que se recarga con un panel solar de 6 W
+    part def SubsistemaEnergiaSolar {
+        attribute capacidadBateriaMah : Real = 5000.0;
+        attribute potenciaPanelWatts : Real = 6.0;
+
+        port outAlimentacion : PuertoAlimentacionDC;
+    }
+
     // =========================================================================
     // 5. ENSAMBLAJE INTEGRAL DE LA PLATAFORMA ECOTRAFICO-IOT
     // =========================================================================
@@ -170,6 +185,8 @@ package EcoTrafico_IoT_Arquitectura {
         part s6_alertas : SubsistemaAlertas;
         // Multiplicidad [0..1]: Componente opcional/extensible para Fase 2
         part s7_inteligenciaArtificial : SubsistemaAnaliticaIA [0..1];
+        // [Reto Energia] Instancia (uso) del subsistema de energia dentro de la plataforma
+        part energiaSolar : SubsistemaEnergiaSolar;
 
         // Conexiones estructurales entre los 7 subsistemas
         connect s1_adquisicion.outClima to s2_procesamiento.inClima;
@@ -186,6 +203,9 @@ package EcoTrafico_IoT_Arquitectura {
         connect s4_almacenamiento.outExportacionIA to s7_inteligenciaArtificial.inHistorico;
         connect s7_inteligenciaArtificial.outPrediccionVis to s5_visualizacion.inPrediccionesIA;
         connect s7_inteligenciaArtificial.outPrediccionAlerta to s6_alertas.inAlertaPredictivaIA;
+
+        // [Reto Energia] Conexion por puertos: la energia solar alimenta al procesamiento local (ESP32)
+        connect energiaSolar.outAlimentacion to s2_procesamiento.inAlimentacion;
     }
 
     // =========================================================================
