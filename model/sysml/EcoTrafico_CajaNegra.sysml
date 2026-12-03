@@ -75,9 +75,11 @@ package EcoTrafico_CajaNegra {
     use case def UC06_RevisarCalidadEstadoInformacion {
         subject sistema : PlataformaEcoTrafico;
         actor administrador : AdministradorSistema;
+        actor analista : AnalistaMovilidadAmbiente;
         objective {
-            doc /* Revisar el estado y la calidad de la información disponible
-                   para identificar registros incompletos o no válidos. */
+            doc /* El administrador identifica registros incompletos, inválidos o
+                   atrasados por zona y periodo y puede marcarlos como observados,
+                   sin modificar la medición original. */
         }
     }
 

@@ -4,5 +4,5 @@ UC-02,Operador,Gestionar alerta por superación de umbral ambiental,Recibir y co
 UC-03,Analista (secundario: Autoridad ambiental),Consultar históricos y tendencias,Analizar y comparar registros históricos por zona y periodo.,NEED-03; NEED-07; NEED-09; NEED-11,Escenario completo
 UC-04,Ciudadano/conductor (secundario: Vecinos y peatones),Consultar información pública de condiciones ambientales y de tránsito,Consultar información pertinente y comprensible disponible para el público.,NEED-04; NEED-10; NEED-11,Escenario completo; política pendiente
 UC-05,Personal técnico (secundario: Infraestructura de conectividad),Gestionar continuidad y sincronización,Verificar conservación temporal y sincronización tras recuperar conectividad.,NEED-05; NEED-08; NEED-11,Escenario completo (pérdida/restablecimiento de conectividad)
-UC-06,Administrador autorizado,Revisar calidad y estado de la información,"Identificar registros incompletos, inválidos o atrasados.",NEED-06,Completar escenario
+UC-06,Administrador autorizado (secundario: Analista),Revisar calidad y estado de la información,"Identificar registros incompletos, inválidos o atrasados.",NEED-05; NEED-06; NEED-11,Escenario completo
 UC-07,Gerencia,Consultar indicadores agregados para gestión,Consultar indicadores para apoyar decisiones de movilidad y ambiente.,NEED-07,Opcional; justificar

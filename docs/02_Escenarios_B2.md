@@ -133,8 +133,37 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
 - **Supuestos:** SUP-02 (unidad de las 50 lecturas), SUP-09 (evidencia de sincronización), SUP-17 (regla de descarte al superar la capacidad), SUP-18 (tiempo máximo sin conexión no definido), SUP-19 (autonomía energética no definida).
 - **Criterios de aceptación:** no se pierden lecturas dentro de la capacidad definida; las alertas locales no dependen de internet; la sincronización se confirma; cada interrupción queda registrada con inicio, fin y resultado.
 
-## UC-06 – Revisar calidad y estado de la información (completar)
-Actor sugerido: Administrador autorizado. Definir cómo se identifican registros incompletos, inválidos o atrasados, sin introducir una arquitectura interna. Vincular NEED-05, FL-07 y MOE-04.
+## UC-06 – Revisar calidad y estado de la información
+- **Actor principal:** Administrador del sistema autorizado. Actor secundario: analista de movilidad/ambiente.
+- **Objetivo:** identificar registros incompletos, inválidos o atrasados por zona y periodo, para que no se interpreten como información válida.
+- **Sujeto:** EcoTráfico-IoT.
+- **Precondiciones:** plataforma operativa; existen registros para la zona/periodo; administrador autorizado (NEED-11).
+- **Disparador:** revisión periódica de calidad o aviso de posibles datos anómalos.
+- **Criterios de clasificación (observables, derivados del caso):**
+  - Incompleto: falta variable, valor, unidad, instante o referencia espacial (UC-02, paso 1), o alguna de las 5 variables.
+  - Atrasado: sin registro nuevo de un punto por más del periodo de actualización de 5 s (tolerancia por definir).
+  - Inválido: valor físicamente imposible (humedad fuera de 0–100 %, flujo o CO₂ negativos), unidad incoherente o instante futuro/duplicado.
+  - Sincronizado: llegó tarde por pérdida de conectividad (UC-05); es válido y conserva su hora real.
+- **Flujo principal:**
+  1. El administrador indica zona(s) y periodo a revisar.
+  2. El SoI clasifica los registros según los criterios de calidad.
+  3. El SoI presenta un resumen por zona y periodo: registros válidos, incompletos, inválidos, atrasados y sincronizados.
+  4. El administrador consulta el detalle de los registros observados.
+  5. El administrador marca un registro como "observado", con justificación, para excluirlo de los análisis.
+  6. El SoI registra la marca (quién, cuándo y por qué) sin modificar la medición original.
+- **Alternativas:**
+  - Sin registros con problemas: el SoI informa que la calidad del periodo es conforme.
+  - Problema recurrente en un punto: el SoI lo destaca para que el personal técnico lo revise (UC-05).
+- **Excepciones:**
+  - Zona fuera del ámbito o periodo sin registros.
+  - Actor sin autorización: no puede marcar registros.
+  - Fallo temporal de la revisión.
+- **Postcondición:** estado de calidad conocido y marcas registradas con su justificación; mediciones originales intactas.
+- **Necesidades:** NEED-05, NEED-06, NEED-11.
+- **Flujos:** FL-07 (técnico/administrador ↔ SoI: estado, diagnóstico y acciones autorizadas).
+- **MoE:** MOE-04 (cobertura de información válida), calculada con esta clasificación; MOE-02 (actualización oportuna) para los atrasados.
+- **Supuestos:** SUP-06 (rangos plausibles por variable), SUP-20 (tolerancia para considerar un registro atrasado), SUP-21 (la marca "observado" es una propuesta del estudiante; validar con la Gerencia).
+- **Criterios de aceptación:** cada registro queda clasificado con un criterio observable; el resumen distingue las cinco categorías; las marcas guardan autor, fecha y justificación; ninguna medición original se altera.
 
 ## Plantilla obligatoria para escenarios pendientes
 - ID y nombre:

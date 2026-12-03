@@ -50,6 +50,8 @@ Frecuencia de actualización: cada 5 segundos. Alertas locales: CO₂ > 1000 ppm
 17. **SUP-17:** No está definida la regla a aplicar si una interrupción supera la capacidad de conservación local (qué lecturas se priorizan o descartan).
 18. **SUP-18:** El caso no define el tiempo máximo sin conexión que debe soportar el sistema; si las 50 lecturas son registros completos cada 5 s, equivaldrían a ≈ 250 s (≈ 4 min), valor derivado que debe validarse.
 19. **SUP-19:** El caso no define la autonomía energética (horas o días sin radiación solar) que debe tener el sistema; la pérdida de energía se distingue de la pérdida de conectividad.
+20. **SUP-20:** No está definida la tolerancia (margen sobre el periodo de 5 s) para considerar un registro como atrasado.
+21. **SUP-21:** La posibilidad de marcar registros como "observados" es una propuesta del estudiante para UC-06; debe validarse con la Gerencia.
 
 ## Interesados evaluados (B1)
 Se evaluaron los nueve interesados de partida indicados en la guía. Las necesidades se registran en `data/01_interesados_necesidades_B1.csv` (NEED-01 a NEED-10).
