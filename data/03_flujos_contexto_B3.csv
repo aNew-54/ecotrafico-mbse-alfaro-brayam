@@ -1,9 +1,12 @@
 ﻿ID,Origen,Destino,Contenido,Fase,Estado
-FL-01,Entorno vial y atmosférico,EcoTráfico-IoT,"Temperatura, humedad, calidad del aire/partículas, CO₂ y flujo vehicular.",Primera,Variables definidas
-FL-02,EcoTráfico-IoT,Operador,"Alerta contextualizada con variable, valor, umbral, tiempo y ubicación.",Primera,Alertas definidas; canal por precisar
-FL-03,EcoTráfico-IoT,Analista,"Información integrada e histórica, con metadatos de tiempo, ubicación y calidad.",Primera,Detalle por precisar
-FL-04,Operador,EcoTráfico-IoT,"Consultas y parámetros autorizados de zona, periodo y variables.",Primera,Completar y validar
-FL-05,EcoTráfico-IoT,Ciudadano/conductor,Información pública y alertas pertinentes sobre el entorno vial.,Primera / alcance por validar,Política de publicación pendiente
-FL-06,Infraestructura de conectividad,EcoTráfico-IoT,"Disponibilidad de conexión, transmisión y confirmaciones de sincronización.",Primera,Completar
-FL-07,Personal técnico,EcoTráfico-IoT,"Consultas de estado, diagnóstico y acciones autorizadas de mantenimiento.",Primera,Completar
-FL-08,EcoTráfico-IoT,Servicio de analítica futura,"Datos históricos estructurados, limpios y sincronizados para predicción.",Futura,Interfaz por definir
+FL-01,Entorno vial y atmosférico,EcoTráfico-IoT,"Magnitudes observadas: temperatura, humedad relativa, calidad del aire/partículas, CO₂ y flujo vehicular.",Primera,Variables definidas en el caso
+FL-02,EcoTráfico-IoT,Operador del centro de control,"Alerta contextualizada con variable, valor, umbral, ubicación y hora.",Primera,Alertas definidas; canal por precisar (SUP-07)
+FL-03,EcoTráfico-IoT,Analista de movilidad/ambiente,"Información integrada e histórica, con metadatos de tiempo, ubicación y calidad; reporte histórico.",Primera,Formato del reporte por definir (SUP-13)
+FL-04,Operador del centro de control / Analista,EcoTráfico-IoT,"Consultas y parámetros autorizados de zona, periodo y variables.",Primera,Ampliado al analista (UC-03); acceso según SUP-14
+FL-05,EcoTráfico-IoT,Ciudadano/conductor y vecinos/peatones,Información pública comprensible y alertas vigentes con hora de actualización.,Primera / alcance por validar,Política de publicación pendiente (SUP-05)
+FL-06,Infraestructura de conectividad,EcoTráfico-IoT (bidireccional),"Disponibilidad de conexión, transmisión de lecturas y confirmaciones de sincronización.",Primera,Unidad de 50 lecturas por validar (SUP-02)
+FL-07,Personal técnico / Administrador,EcoTráfico-IoT (bidireccional),"Estado de continuidad y calidad, diagnóstico, marcas de registros observados y acciones autorizadas.",Primera,Acciones autorizadas según SUP-14
+FL-08,EcoTráfico-IoT,Servicio de analítica futura,"Datos históricos limpios, sincronizados y estructurados para predicción.",Futura,Interfaz por definir
+FL-09,EcoTráfico-IoT,Autoridad ambiental (MINAM; OEFA),Registros históricos trazables y reporte para evaluación ambiental.,Primera,Inferido (NEED-09); acceso según SUP-14
+FL-10,Ciudadano/conductor y vecinos/peatones,EcoTráfico-IoT,Solicitud de información pública de una zona.,Primera / alcance por validar,Sin autenticación; solo información pública (SUP-05)
+FL-11,EcoTráfico-IoT,Gerencia de Movilidad y Gestión Ambiental,Información integrada y comparación de zonas para apoyar decisiones de gestión.,Primera,Derivado del caso (NEED-01; NEED-07)

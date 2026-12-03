@@ -93,11 +93,17 @@ package EcoTrafico_CajaNegra {
     }
 
     // B3 – Contexto de Caja Negra. No se descompone el interior del SoI.
-    connection def FlujoContexto;
+    connection def FlujoContexto {
+        doc /* Intercambio de información, energía o materia que cruza la frontera del SoI.
+               El contenido detallado de cada flujo se documenta en data/03_flujos_contexto_B3.csv. */
+        end part origen;
+        end part destino;
+    }
 
     // Interacciones externas representadas mediante puertos abstractos de contexto.
     // La dirección y el contenido se documentan de forma complementaria en CSV.
     part contexto {
+        part soi : PlataformaEcoTrafico; // El SoI como una sola caja (Caja Negra).
         part entorno : EntornoVialAtmosferico;
         part gerencia : GerenciaMovilidadAmbiente;
         part operador : OperadorCentroControl;
@@ -109,5 +115,27 @@ package EcoTrafico_CajaNegra {
         part conectividad : InfraestructuraConectividad;
         part analiticaFutura : ServicioAnaliticaFutura;
         part autoridad : AutoridadAmbiental;
+
+        // B3 – Flujos que cruzan la frontera (IDs del catálogo data/03_flujos_contexto_B3.csv)
+        connection fl01_magnitudesObservadas : FlujoContexto connect entorno to soi;
+        connection fl02_alertaContextualizada : FlujoContexto connect soi to operador;
+        connection fl03_informacionHistorica : FlujoContexto connect soi to analista;
+        connection fl04_consultasOperador : FlujoContexto connect operador to soi;
+        connection fl04_consultasAnalista : FlujoContexto connect analista to soi;
+        connection fl05_infoPublicaCiudadano : FlujoContexto connect soi to ciudadano;
+        connection fl05_infoPublicaVecino : FlujoContexto connect soi to vecino;
+        connection fl06_conectividadSincronizacion : FlujoContexto connect conectividad to soi; // bidireccional
+        connection fl07_estadoMantenimiento : FlujoContexto connect tecnico to soi; // bidireccional
+        connection fl07_calidadAdministracion : FlujoContexto connect administrador to soi; // bidireccional
+        connection fl08_datosAnaliticaFutura : FlujoContexto connect soi to analiticaFutura; // fase futura
+        connection fl09_registrosAutoridad : FlujoContexto connect soi to autoridad;
+        connection fl10_solicitudCiudadano : FlujoContexto connect ciudadano to soi;
+        connection fl10_solicitudVecino : FlujoContexto connect vecino to soi;
+        connection fl11_informacionGerencia : FlujoContexto connect soi to gerencia;
+    }
+
+    // Vista del contexto B3 (exportar a evidence/diagrams/)
+    view VistaContextoB3 {
+        expose contexto::*;
     }
 }

@@ -72,7 +72,7 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
   - Fallo temporal de consulta.
 - **Postcondición:** comparación presentada con su cobertura, sin alterar registros ni inventar datos.
 - **Necesidades:** NEED-03, NEED-07, NEED-09, NEED-11.
-- **Flujos:** FL-03 y FL-04 (ampliar FL-04 al analista y crear SoI → autoridad ambiental en el Paso 4).
+- **Flujos:** FL-03, FL-04 y FL-09.
 - **MoE:** MOE-04 y MOE-05. Brecha: no hay MoE de tiempo de respuesta (el caso no lo define).
 - **Supuestos:** SUP-11 (cobertura mínima), SUP-12 (tiempo de conservación), SUP-13 (formato del reporte), SUP-14 (política de acceso).
 - **Criterios de aceptación:** identifica zona(s), periodo(s) y variables; presenta unidad y tiempo; distingue vacíos de datos medidos; indica cobertura; el reporte corresponde a la consulta.
@@ -100,7 +100,7 @@ Los dos primeros escenarios son ejemplos completos. Los demás se dejan como gu�
   - Fallo temporal: no se presentan datos anteriores como actuales.
 - **Postcondición:** información comprensible entregada con su hora, sin exponer datos restringidos.
 - **Necesidades:** NEED-04, NEED-10, NEED-11.
-- **Flujos:** FL-05 (ampliar a vecinos/peatones y crear la consulta Ciudadano → SoI en el Paso 4).
+- **Flujos:** FL-05 y FL-10.
 - **MoE:** MOE-02 y MOE-05. Brecha: no hay MoE de comprensión del público.
 - **Supuestos:** SUP-05 (política pública), SUP-15 (mensajes comprensibles, sin inventar categorías), SUP-16 (tiempo real o con retraso/agregación).
 - **Criterios de aceptación:** corresponde a la zona; indica hora de actualización; distingue datos no disponibles o desactualizados; no muestra información restringida; mensajes comprensibles.
